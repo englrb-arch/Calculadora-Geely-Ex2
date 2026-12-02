@@ -7,6 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 import type { ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AppProviders } from '@/bootstrap/AppProviders';
 import { colors } from '@/shared/ui';
 
 type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
@@ -22,7 +23,7 @@ export default function RootLayout() {
   const { t } = useTranslation();
 
   return (
-    <>
+    <AppProviders>
       <StatusBar style="light" />
       <Tabs
         screenOptions={{
@@ -51,6 +52,6 @@ export default function RootLayout() {
           options={{ title: t('tabs.settings'), tabBarIcon: tabIcon('cog') }}
         />
       </Tabs>
-    </>
+    </AppProviders>
   );
 }

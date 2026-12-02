@@ -46,7 +46,9 @@ Docs: https://docs.expo.dev/eas/index.md
 - Feature-based structure: `src/features/<feature>/{components,hooks,services,domain}`; shared code in `src/shared/{ui,lib,config}`. `src/app/` only composes screens (no tests there — every file is a route).
 - `domain/` is pure TypeScript: no React, React Native or UI imports. Unit test it thoroughly.
 - Components never touch data sources: component → hook → service/repository. Platform resources (storage, etc.) live behind interfaces in `shared/lib`, injected via providers.
-- A feature never imports another feature's internals; promote shared code to `shared/`.
+- A feature never imports another feature's internals: use its public `index.ts`, or promote shared code to `shared/`.
+- `src/bootstrap/AppProviders.tsx` is the composition root: the only place that picks concrete implementations (storage, logger) and provides them. Each feature exposes its repository interface plus a `<X>RepositoryProvider`/`use<X>Repository` pair made with `createServiceContext`.
+- Data access: repository (in `services/`) → TanStack Query hooks (in `hooks/`) → components. Mutations invalidate their feature's query keys. Hook tests use `createQueryTestWrapper` with an in-memory storage.
 - Styling: `StyleSheet` + tokens from `src/shared/ui/theme/tokens.ts`. No hard-coded colors or spacing in components. Touch targets ≥ 44px (`minTouchSize`).
 - All UI text goes through i18n (`src/shared/lib/i18n/locales/pt-BR.ts`). Code, identifiers and commits in English; UI text in pt-BR.
 - Money is stored as integer cents.
