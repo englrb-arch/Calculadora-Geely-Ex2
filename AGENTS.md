@@ -39,3 +39,16 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Project conventions
+
+- Network note: `api.expo.dev` and `docs.expo.dev` may be unreachable in sandboxed sessions; use `EXPO_OFFLINE=1 npx expo install <pkg>` and read types in `node_modules`.
+- Feature-based structure: `src/features/<feature>/{components,hooks,services,domain}`; shared code in `src/shared/{ui,lib,config}`. `src/app/` only composes screens (no tests there — every file is a route).
+- `domain/` is pure TypeScript: no React, React Native or UI imports. Unit test it thoroughly.
+- Components never touch data sources: component → hook → service/repository. Platform resources (storage, etc.) live behind interfaces in `shared/lib`, injected via providers.
+- A feature never imports another feature's internals; promote shared code to `shared/`.
+- Styling: `StyleSheet` + tokens from `src/shared/ui/theme/tokens.ts`. No hard-coded colors or spacing in components. Touch targets ≥ 44px (`minTouchSize`).
+- All UI text goes through i18n (`src/shared/lib/i18n/locales/pt-BR.ts`). Code, identifiers and commits in English; UI text in pt-BR.
+- Money is stored as integer cents.
+- No `any`. Validate external input with Zod.
+- Before finishing any step: `npm run check` must pass.
