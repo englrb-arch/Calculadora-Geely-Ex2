@@ -8,6 +8,8 @@ export const colors = {
   text: '#e2e8f0',
   textMuted: '#94a3b8',
   primary: '#10b981',
+  /** Text and icons drawn on top of `primary`. */
+  onPrimary: '#04130d',
   accent: '#06b6d4',
   warning: '#f59e0b',
   danger: '#ef4444',

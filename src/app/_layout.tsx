@@ -2,13 +2,26 @@ import '@/shared/config/env';
 import '@/shared/lib/i18n';
 
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import type { ErrorBoundaryProps } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
 import { StatusBar } from 'expo-status-bar';
-import type { ComponentProps } from 'react';
+import { useEffect, type ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppProviders } from '@/bootstrap/AppProviders';
-import { colors } from '@/shared/ui';
+import { consoleLogger } from '@/shared/lib/logger';
+import { colors, ErrorState, Screen } from '@/shared/ui';
+
+/** Last line of defence for render errors anywhere in the app. */
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  useEffect(() => consoleLogger.error('Unhandled render error', error), [error]);
+  return (
+    <Screen>
+      <ErrorState onRetry={() => void retry()} />
+    </Screen>
+  );
+}
 
 type IconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
 
@@ -19,8 +32,11 @@ function tabIcon(name: IconName) {
   };
 }
 
+const tabBarHeight = 58;
+
 export default function RootLayout() {
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
 
   return (
     <AppProviders>
@@ -30,9 +46,16 @@ export default function RootLayout() {
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: colors.text,
           headerShadowVisible: false,
-          tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
+          tabBarStyle: {
+            backgroundColor: colors.surface,
+            borderTopColor: colors.border,
+            // The default 48px bar leaves the label only 10px, clipping descenders (the "g" in
+            // "Recargas"). Add the device's bottom inset so the bar still clears the home indicator.
+            height: tabBarHeight + insets.bottom,
+          },
           tabBarActiveTintColor: colors.primary,
           tabBarInactiveTintColor: colors.textMuted,
+          tabBarLabelStyle: { fontSize: 12, lineHeight: 16 },
           sceneStyle: { backgroundColor: colors.background },
         }}>
         <Tabs.Screen

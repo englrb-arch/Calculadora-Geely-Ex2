@@ -1,4 +1,10 @@
 export const ptBR = {
+  common: {
+    loading: 'Carregando',
+    errorTitle: 'Algo deu errado',
+    errorMessage: 'Não foi possível carregar as informações.',
+    retry: 'Tentar novamente',
+  },
   tabs: {
     dashboard: 'Painel',
     recharges: 'Recargas',
