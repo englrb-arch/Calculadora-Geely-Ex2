@@ -1,12 +1,17 @@
-import { useTranslation } from 'react-i18next';
+import { useRouter } from 'expo-router';
 
-import { EmptyState, Screen } from '@/shared/ui';
+import { DashboardOverview } from '@/features/dashboard';
+import { ScrollScreen } from '@/shared/ui';
 
 export default function DashboardScreen() {
-  const { t } = useTranslation();
+  const router = useRouter();
   return (
-    <Screen>
-      <EmptyState title={t('dashboard.emptyTitle')} message={t('dashboard.emptyMessage')} />
-    </Screen>
+    <ScrollScreen>
+      <DashboardOverview
+        onAddRecharge={() => router.navigate('/recharges/new')}
+        onSetupVehicle={() => router.navigate('/settings')}
+        onOpenSettings={() => router.navigate('/settings')}
+      />
+    </ScrollScreen>
   );
 }

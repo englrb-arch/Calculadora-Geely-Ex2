@@ -20,6 +20,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   content: {
+    // Lets centered empty/error states fill the screen.
+    flexGrow: 1,
     gap: spacing.md,
     padding: spacing.md,
   },

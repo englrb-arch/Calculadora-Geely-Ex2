@@ -23,3 +23,24 @@ export function formatDate(isoDate: string): string {
   const [year, month, day] = isoDate.split('-');
   return `${day}/${month}/${year}`;
 }
+
+const monthAbbreviations = [
+  'jan',
+  'fev',
+  'mar',
+  'abr',
+  'mai',
+  'jun',
+  'jul',
+  'ago',
+  'set',
+  'out',
+  'nov',
+  'dez',
+];
+
+/** A YYYY-MM month as "nov/2026". */
+export function formatMonth(month: string): string {
+  const [year, monthNumber] = month.split('-');
+  return `${monthAbbreviations[Number(monthNumber) - 1] ?? monthNumber}/${year}`;
+}

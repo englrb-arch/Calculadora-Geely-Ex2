@@ -1,6 +1,10 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { useState, type ReactNode } from 'react';
 
+import {
+  CombustionReferenceRepositoryProvider,
+  createCombustionReferenceRepository,
+} from '@/features/dashboard';
 import { createExpenseRepository, ExpenseRepositoryProvider } from '@/features/expenses';
 import { createRechargeRepository, RechargeRepositoryProvider } from '@/features/recharges';
 import { createVehicleRepository, VehicleRepositoryProvider } from '@/features/vehicle';
@@ -18,6 +22,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
     vehicle: createVehicleRepository(asyncKeyValueStorage),
     recharges: createRechargeRepository(asyncKeyValueStorage),
     expenses: createExpenseRepository(asyncKeyValueStorage),
+    combustionReference: createCombustionReferenceRepository(asyncKeyValueStorage),
   }));
 
   return (
@@ -25,7 +30,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
       <VehicleRepositoryProvider value={repositories.vehicle}>
         <RechargeRepositoryProvider value={repositories.recharges}>
           <ExpenseRepositoryProvider value={repositories.expenses}>
-            {children}
+            <CombustionReferenceRepositoryProvider value={repositories.combustionReference}>
+              {children}
+            </CombustionReferenceRepositoryProvider>
           </ExpenseRepositoryProvider>
         </RechargeRepositoryProvider>
       </VehicleRepositoryProvider>

@@ -13,6 +13,9 @@ export const colors = {
   accent: '#06b6d4',
   warning: '#f59e0b',
   danger: '#ef4444',
+  /** Chart series, in fixed order; validated for color-blind separation on `surface`. */
+  series1: '#338ced',
+  series2: '#e76624',
 } as const;
 
 export const spacing = {

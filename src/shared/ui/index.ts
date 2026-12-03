@@ -7,5 +7,6 @@ export { EmptyState, type EmptyStateProps } from './EmptyState';
 export { Screen } from './Screen';
 export { ScrollScreen } from './ScrollScreen';
 export { ErrorState, LoadingState, type ErrorStateProps } from './ScreenStates';
+export { StatTile, type StatTileProps } from './StatTile';
 export { TextField, type TextFieldProps } from './TextField';
 export * from './theme/tokens';
