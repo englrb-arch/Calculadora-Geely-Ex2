@@ -26,3 +26,14 @@ export function parseIntegerInput(text: string): number | null {
 export function formatDecimalInput(value: number): string {
   return String(value).replace('.', ',');
 }
+
+/** Reads an amount in reais ("27,45", "R$ 1.250,00") as whole cents. */
+export function parseMoneyInput(text: string): number | null {
+  const reais = parseDecimalInput(text.replace(/R\$/i, ''));
+  return reais === null ? null : Math.round(reais * 100);
+}
+
+/** Formats cents for an editable money field: "27,45", always with two decimals. */
+export function formatMoneyInput(cents: number): string {
+  return (cents / 100).toFixed(2).replace('.', ',');
+}

@@ -73,7 +73,12 @@ export default function RootLayout() {
         />
         <Tabs.Screen
           name="expenses"
-          options={{ title: t('tabs.expenses'), tabBarIcon: tabIcon('wallet') }}
+          options={{
+            title: t('tabs.expenses'),
+            tabBarIcon: tabIcon('wallet'),
+            // The expenses stack shows its own headers.
+            headerShown: false,
+          }}
         />
         <Tabs.Screen
           name="settings"

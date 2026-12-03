@@ -1,12 +1,18 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { useVehicle } from '@/features/vehicle';
+import { useVehicle, VehicleRequiredState } from '@/features/vehicle';
 import { formatNumber } from '@/shared/lib/format';
 import { todayIsoDate } from '@/shared/lib/forms/dateInput';
 import { createId } from '@/shared/lib/id';
-import { AppText, Button, EmptyState, ErrorState, LoadingState, spacing } from '@/shared/ui';
+import {
+  AppText,
+  ConfirmDeleteButton,
+  EmptyState,
+  ErrorState,
+  LoadingState,
+  spacing,
+} from '@/shared/ui';
 
 import { validateOdometerReading } from '../domain/odometer';
 import { toRecharge, toRechargeFormInput, type RechargeFormValues } from '../domain/rechargeForm';
@@ -27,7 +33,6 @@ export function RechargeEditor({ rechargeId, onDone }: RechargeEditorProps) {
   const recharges = useRecharges();
   const save = useSaveRecharge();
   const remove = useDeleteRecharge();
-  const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   if (vehicle.isPending || recharges.isPending) return <LoadingState />;
   if (vehicle.isError || recharges.isError) {
@@ -40,14 +45,7 @@ export function RechargeEditor({ rechargeId, onDone }: RechargeEditorProps) {
       />
     );
   }
-  if (vehicle.data === null) {
-    return (
-      <EmptyState
-        title={t('recharges.needsVehicleTitle')}
-        message={t('recharges.needsVehicleMessage')}
-      />
-    );
-  }
+  if (vehicle.data === null) return <VehicleRequiredState />;
 
   const currentVehicle = vehicle.data;
   const existing = rechargeId ? recharges.data.find((item) => item.id === rechargeId) : undefined;
@@ -86,30 +84,14 @@ export function RechargeEditor({ rechargeId, onDone }: RechargeEditorProps) {
         </AppText>
       )}
 
-      {existing !== undefined &&
-        (confirmingDelete ? (
-          <View style={styles.row}>
-            <Button
-              style={styles.rowItem}
-              label={t('common.cancel')}
-              variant="secondary"
-              onPress={() => setConfirmingDelete(false)}
-            />
-            <Button
-              style={styles.rowItem}
-              label={t('recharges.confirmDelete')}
-              variant="danger"
-              loading={remove.isPending}
-              onPress={() => remove.mutate(existing.id, { onSuccess: onDone })}
-            />
-          </View>
-        ) : (
-          <Button
-            label={t('recharges.delete')}
-            variant="danger"
-            onPress={() => setConfirmingDelete(true)}
-          />
-        ))}
+      {existing !== undefined && (
+        <ConfirmDeleteButton
+          label={t('recharges.delete')}
+          confirmLabel={t('recharges.confirmDelete')}
+          loading={remove.isPending}
+          onConfirm={() => remove.mutate(existing.id, { onSuccess: onDone })}
+        />
+      )}
       {remove.isError && (
         <AppText color="danger" accessibilityLiveRegion="polite">
           {t('recharges.deleteFailed')}
@@ -122,12 +104,5 @@ export function RechargeEditor({ rechargeId, onDone }: RechargeEditorProps) {
 const styles = StyleSheet.create({
   container: {
     gap: spacing.md,
-  },
-  row: {
-    flexDirection: 'row',
-    gap: spacing.sm,
-  },
-  rowItem: {
-    flex: 1,
   },
 });

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { parseDateInput } from './dateInput';
-import { parseDecimalInput, parseIntegerInput } from './numberInput';
+import { parseDecimalInput, parseIntegerInput, parseMoneyInput } from './numberInput';
 
 // Messages are i18n keys under `validation`; form fields translate them when displaying.
 export const requiredText = z.string().trim().min(1, { error: 'validation.required' });
@@ -63,4 +63,18 @@ export function optionalPercentField() {
       }
       return value;
     });
+}
+
+/** A text input holding an amount in reais, parsed into positive whole cents. */
+export function moneyField() {
+  return requiredText
+    .transform((text, ctx) => {
+      const cents = parseMoneyInput(text);
+      if (cents === null) {
+        ctx.addIssue({ code: 'custom', message: 'validation.invalidNumber' });
+        return z.NEVER;
+      }
+      return cents;
+    })
+    .pipe(z.number().positive({ error: 'validation.mustBePositive' }));
 }

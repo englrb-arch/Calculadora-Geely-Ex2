@@ -7,7 +7,12 @@ import {
   integerField,
   optionalPercentField,
 } from '@/shared/lib/forms/fields';
-import { formatDecimalInput, parseDecimalInput } from '@/shared/lib/forms/numberInput';
+import {
+  formatDecimalInput,
+  formatMoneyInput,
+  parseDecimalInput,
+  parseMoneyInput,
+} from '@/shared/lib/forms/numberInput';
 
 import { chargeLocations, costCentsFromUnitPrice, rechargeSchema, type Recharge } from './recharge';
 
@@ -31,17 +36,19 @@ export const rechargeFormSchema = z
     let valid = true;
 
     if (values.location !== 'free') {
-      const amount = parseDecimalInput(cost.replace(/R\$/i, ''));
-      if (amount === null) {
+      if (costMode === 'total') {
+        const total = parseMoneyInput(cost);
+        if (total !== null) costCents = total;
+        else valid = false;
+      } else {
+        // The price per kWh can have more than two decimals (e.g. R$ 0,8935), so it isn't rounded.
+        const price = parseDecimalInput(cost.replace(/R\$/i, ''));
+        if (price !== null) costCents = costCentsFromUnitPrice(price * 100, values.energyKwh);
+        else valid = false;
+      }
+      if (!valid) {
         const message = cost.trim() === '' ? 'validation.required' : 'validation.invalidNumber';
         ctx.addIssue({ code: 'custom', path: ['cost'], message });
-        valid = false;
-      } else {
-        const amountCents = amount * 100;
-        costCents =
-          costMode === 'total'
-            ? Math.round(amountCents)
-            : costCentsFromUnitPrice(amountCents, values.energyKwh);
       }
     }
 
@@ -81,8 +88,7 @@ export function toRechargeFormInput(recharge: Recharge | null, today: string): R
     location: recharge.location,
     energyKwh: formatDecimalInput(recharge.energyKwh),
     costMode: 'total',
-    cost:
-      recharge.location === 'free' ? '' : (recharge.costCents / 100).toFixed(2).replace('.', ','),
+    cost: recharge.location === 'free' ? '' : formatMoneyInput(recharge.costCents),
     odometerKm: String(recharge.odometerKm),
     startPercent: recharge.startPercent?.toString() ?? '',
     endPercent: recharge.endPercent?.toString() ?? '',

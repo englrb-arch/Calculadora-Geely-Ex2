@@ -1,6 +1,7 @@
 export { AppText, type AppTextProps } from './AppText';
 export { Button, type ButtonProps } from './Button';
 export { Card } from './Card';
+export { ConfirmDeleteButton, type ConfirmDeleteButtonProps } from './ConfirmDeleteButton';
 export { ChoiceChips, type ChoiceChipsProps, type ChoiceOption } from './ChoiceChips';
 export { EmptyState, type EmptyStateProps } from './EmptyState';
 export { Screen } from './Screen';

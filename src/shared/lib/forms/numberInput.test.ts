@@ -1,4 +1,10 @@
-import { formatDecimalInput, parseDecimalInput, parseIntegerInput } from './numberInput';
+import {
+  formatDecimalInput,
+  formatMoneyInput,
+  parseDecimalInput,
+  parseIntegerInput,
+  parseMoneyInput,
+} from './numberInput';
 
 describe('parseDecimalInput', () => {
   it.each([
@@ -36,5 +42,28 @@ describe('formatDecimalInput', () => {
   it('writes decimals with a comma, as Brazilian users type them', () => {
     expect(formatDecimalInput(39.4)).toBe('39,4');
     expect(formatDecimalInput(50)).toBe('50');
+  });
+});
+
+describe('parseMoneyInput', () => {
+  it.each([
+    ['27,45', 2745],
+    ['R$ 27,45', 2745],
+    ['r$1.250,00', 125000],
+    ['0,1', 10],
+    ['19.99', 1999],
+  ])('reads %p as %p cents', (text, expected) => {
+    expect(parseMoneyInput(text)).toBe(expected);
+  });
+
+  it.each(['', 'R$', 'caro'])('rejects %p', (text) => {
+    expect(parseMoneyInput(text)).toBeNull();
+  });
+});
+
+describe('formatMoneyInput', () => {
+  it('always shows two decimals with a comma', () => {
+    expect(formatMoneyInput(2745)).toBe('27,45');
+    expect(formatMoneyInput(2700)).toBe('27,00');
   });
 });

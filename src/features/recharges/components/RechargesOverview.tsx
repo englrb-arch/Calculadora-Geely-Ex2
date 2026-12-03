@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet } from 'react-native';
 
-import { useVehicle } from '@/features/vehicle';
+import { useVehicle, VehicleRequiredState } from '@/features/vehicle';
 import { Button, EmptyState, ErrorState, LoadingState, spacing } from '@/shared/ui';
 
 import { sortNewestFirst } from '../domain/rechargeForm';
@@ -31,15 +31,7 @@ export function RechargesOverview({ onAdd, onSelect, onSetupVehicle }: Recharges
       />
     );
   }
-  if (vehicle.data === null) {
-    return (
-      <EmptyState
-        title={t('recharges.needsVehicleTitle')}
-        message={t('recharges.needsVehicleMessage')}
-        action={<Button label={t('recharges.goToSettings')} onPress={onSetupVehicle} />}
-      />
-    );
-  }
+  if (vehicle.data === null) return <VehicleRequiredState onSetupVehicle={onSetupVehicle} />;
   if (recharges.data.length === 0) {
     return (
       <EmptyState

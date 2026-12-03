@@ -5,6 +5,8 @@ export {
   type Expense,
   type ExpenseCategory,
 } from './domain/expense';
+export { ExpenseEditor } from './components/ExpenseEditor';
+export { ExpensesOverview } from './components/ExpensesOverview';
 export { expenseKeys, useDeleteExpense, useExpenses, useSaveExpense } from './hooks/useExpenses';
 export {
   createExpenseRepository,
