@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { parseDateInput } from './dateInput';
 import { parseDecimalInput, parseIntegerInput } from './numberInput';
 
 // Messages are i18n keys under `validation`; form fields translate them when displaying.
@@ -34,4 +35,32 @@ export function integerField() {
     }
     return value;
   });
+}
+
+/** A DD/MM/AAAA text input, parsed into an ISO date (YYYY-MM-DD). */
+export function dateField() {
+  return requiredText.transform((text, ctx) => {
+    const value = parseDateInput(text);
+    if (value === null) {
+      ctx.addIssue({ code: 'custom', message: 'validation.invalidDate' });
+      return z.NEVER;
+    }
+    return value;
+  });
+}
+
+/** An optional 0-100 percentage; empty text means "not informed". */
+export function optionalPercentField() {
+  return z
+    .string()
+    .trim()
+    .transform((text, ctx) => {
+      if (text === '') return undefined;
+      const value = parseIntegerInput(text);
+      if (value === null || value > 100) {
+        ctx.addIssue({ code: 'custom', message: 'validation.invalidPercent' });
+        return z.NEVER;
+      }
+      return value;
+    });
 }

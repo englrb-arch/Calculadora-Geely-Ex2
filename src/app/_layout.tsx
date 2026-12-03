@@ -64,7 +64,12 @@ export default function RootLayout() {
         />
         <Tabs.Screen
           name="recharges"
-          options={{ title: t('tabs.recharges'), tabBarIcon: tabIcon('ev-station') }}
+          options={{
+            title: t('tabs.recharges'),
+            tabBarIcon: tabIcon('ev-station'),
+            // The recharges stack shows its own headers.
+            headerShown: false,
+          }}
         />
         <Tabs.Screen
           name="expenses"

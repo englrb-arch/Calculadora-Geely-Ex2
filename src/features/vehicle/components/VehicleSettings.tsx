@@ -7,8 +7,13 @@ import { toVehicle, toVehicleFormInput } from '../domain/vehicleForm';
 import { useSaveVehicle, useVehicle } from '../hooks/useVehicle';
 import { VehicleForm } from './VehicleForm';
 
+export type VehicleSettingsProps = {
+  /** The initial odometer can't exceed the lowest recharge reading already recorded. */
+  maxInitialOdometerKm?: number;
+};
+
 /** Loads the vehicle and lets the user register or edit it. */
-export function VehicleSettings() {
+export function VehicleSettings({ maxInitialOdometerKm }: VehicleSettingsProps) {
   const { t } = useTranslation();
   const vehicle = useVehicle();
   const save = useSaveVehicle();
@@ -29,6 +34,7 @@ export function VehicleSettings() {
         key={current?.id ?? 'new'}
         defaultValues={toVehicleFormInput(current)}
         submitting={save.isPending}
+        maxInitialOdometerKm={maxInitialOdometerKm}
         onSubmit={(values) => save.mutate(toVehicle(values, current?.id ?? createId()))}
       />
       {save.isSuccess && (

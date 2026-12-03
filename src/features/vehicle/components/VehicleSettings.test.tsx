@@ -13,11 +13,11 @@ import { VehicleSettings } from './VehicleSettings';
 
 jest.mock('@/shared/lib/id', () => ({ createId: () => 'new-id' }));
 
-async function renderSettings(repository: VehicleRepository) {
+async function renderSettings(repository: VehicleRepository, maxInitialOdometerKm?: number) {
   const wrapper = createQueryTestWrapper((children) => (
     <VehicleRepositoryProvider value={repository}>{children}</VehicleRepositoryProvider>
   ));
-  await render(<VehicleSettings />, { wrapper });
+  await render(<VehicleSettings maxInitialOdometerKm={maxInitialOdometerKm} />, { wrapper });
 }
 
 describe('VehicleSettings', () => {
@@ -68,6 +68,27 @@ describe('VehicleSettings', () => {
     expect(await screen.findByDisplayValue('39,4')).toBeOnTheScreen();
     expect(screen.getByDisplayValue('Geely EX2')).toBeOnTheScreen();
     expect(screen.queryByText(/Cadastre seu carro/)).not.toBeOnTheScreen();
+  });
+
+  it('refuses an initial odometer above an already recorded recharge', async () => {
+    const vehicle: Vehicle = {
+      id: 'v1',
+      name: 'Geely EX2',
+      batteryCapacityKwh: 39.4,
+      initialOdometerKm: 15000,
+    };
+    const repository = createVehicleRepository(createMemoryKeyValueStorage());
+    await repository.save(vehicle);
+    await renderSettings(repository, 15200);
+    const user = userEvent.setup();
+
+    const odometer = await screen.findByLabelText('Odômetro inicial (km)');
+    await user.clear(odometer);
+    await user.type(odometer, '16000');
+    await user.press(screen.getByRole('button', { name: 'Salvar' }));
+
+    expect(await screen.findByText(/Já há recarga registrada com 15.200 km/)).toBeOnTheScreen();
+    expect(await repository.get()).toEqual(vehicle);
   });
 
   it('offers a retry when the vehicle cannot be loaded', async () => {

@@ -12,6 +12,12 @@ export function useRecharges() {
   return useQuery({ queryKey: rechargeKeys.all, queryFn: () => repository.list() });
 }
 
+/** Lowest odometer among recorded recharges, which the vehicle's initial odometer can't exceed. */
+export function useLowestRechargeOdometer(): number | undefined {
+  const { data } = useRecharges();
+  return data && data.length > 0 ? Math.min(...data.map((item) => item.odometerKm)) : undefined;
+}
+
 export function useSaveRecharge() {
   const repository = useRechargeRepository();
   const queryClient = useQueryClient();

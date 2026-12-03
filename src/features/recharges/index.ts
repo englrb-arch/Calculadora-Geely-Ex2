@@ -11,9 +11,12 @@ export {
   type ChargeLocation,
   type Recharge,
 } from './domain/recharge';
+export { RechargeEditor } from './components/RechargeEditor';
+export { RechargesOverview } from './components/RechargesOverview';
 export {
   rechargeKeys,
   useDeleteRecharge,
+  useLowestRechargeOdometer,
   useRecharges,
   useSaveRecharge,
 } from './hooks/useRecharges';

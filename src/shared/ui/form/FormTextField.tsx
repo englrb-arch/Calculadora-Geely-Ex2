@@ -1,9 +1,7 @@
 import { Controller, type Control, type FieldPath, type FieldValues } from 'react-hook-form';
-import { useTranslation } from 'react-i18next';
-
-import { translateValidationMessage } from '@/shared/lib/i18n/validation';
 
 import { TextField, type TextFieldProps } from '../TextField';
+import { useFieldErrorText } from './useFieldErrorText';
 
 export type FormTextFieldProps<T extends FieldValues, TOutput = T> = Omit<
   TextFieldProps,
@@ -12,15 +10,18 @@ export type FormTextFieldProps<T extends FieldValues, TOutput = T> = Omit<
   /** TOutput is what the form produces after validation (e.g. numbers parsed from text). */
   control: Control<T, unknown, TOutput>;
   name: FieldPath<T>;
+  /** Reformats the text as the user types, e.g. a date mask. */
+  format?: (text: string) => string;
 };
 
 /** TextField bound to a react-hook-form field whose value is text. */
 export function FormTextField<T extends FieldValues, TOutput = T>({
   control,
   name,
+  format,
   ...props
 }: FormTextFieldProps<T, TOutput>) {
-  const { t } = useTranslation();
+  const errorText = useFieldErrorText();
   return (
     <Controller
       control={control}
@@ -29,9 +30,9 @@ export function FormTextField<T extends FieldValues, TOutput = T>({
         <TextField
           {...props}
           value={typeof field.value === 'string' ? field.value : ''}
-          onChangeText={field.onChange}
+          onChangeText={(text) => field.onChange(format ? format(text) : text)}
           onBlur={field.onBlur}
-          error={translateValidationMessage(t, fieldState.error?.message)}
+          error={errorText(fieldState.error)}
         />
       )}
     />
