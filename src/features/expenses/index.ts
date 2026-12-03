@@ -6,6 +6,7 @@ export {
   type ExpenseCategory,
 } from './domain/expense';
 export { ExpenseEditor } from './components/ExpenseEditor';
+export { ExportExpensesButton } from './components/ExportExpensesButton';
 export { ExpensesOverview } from './components/ExpensesOverview';
 export { expenseKeys, useDeleteExpense, useExpenses, useSaveExpense } from './hooks/useExpenses';
 export {

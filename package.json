@@ -10,10 +10,12 @@
     "expo": "~58.1.1",
     "expo-constants": "~58.0.16",
     "expo-crypto": "~58.0.9",
+    "expo-file-system": "~58.0.16",
     "expo-font": "~58.0.12",
     "expo-linking": "~58.0.17",
     "expo-localization": "~58.0.5",
     "expo-router": "~58.0.34",
+    "expo-sharing": "~58.0.24",
     "expo-splash-screen": "~58.0.15",
     "expo-status-bar": "~58.0.5",
     "expo-system-ui": "~58.0.7",
@@ -32,8 +34,10 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.63.0",
     "@testing-library/react-native": "^14.1.1",
     "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.7",
     "@types/react": "~19.3.0",
     "eslint": "^9.0.0",
     "eslint-config-expo": "~58.0.4",
@@ -44,6 +48,7 @@
     "jest-expo": "~58.0.16",
     "lint-staged": "^17.6.3",
     "prettier": "^3.10.1",
+    "serve": "^14.2.8",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -53,17 +58,19 @@
     "web": "expo start --web",
     "build:web": "expo export --platform web",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p e2e",
     "test": "jest",
     "format": "prettier --write .",
     "check": "npm run lint && npm run typecheck && npm test",
-    "prepare": "husky"
+    "prepare": "husky",
+    "e2e": "playwright test"
   },
   "jest": {
     "preset": "jest-expo",
     "testPathIgnorePatterns": [
       "/node_modules/",
-      "/src/app/"
+      "/src/app/",
+      "/e2e/"
     ],
     "setupFiles": [
       "<rootDir>/jest.setup.ts"

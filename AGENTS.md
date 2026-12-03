@@ -54,3 +54,6 @@ Docs: https://docs.expo.dev/eas/index.md
 - Money is stored as integer cents.
 - No `any`. Validate external input with Zod.
 - Before finishing any step: `npm run check` must pass.
+- Platform-specific code uses Metro extensions (`file.ts` for native, `file.web.ts` for web), e.g. `shared/lib/fileExport/saveTextFile`.
+- E2E tests (`e2e/`, Playwright) run against `npm run build:web` output. On the web, inactive tab screens stay mounted but `inert`; use the `onActiveScreen` helpers in `e2e/fixtures.ts`.
+- The web build reads `EXPO_BASE_URL` (see `app.config.ts`) to serve from a sub-path such as GitHub Pages.

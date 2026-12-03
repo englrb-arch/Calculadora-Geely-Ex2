@@ -59,6 +59,32 @@ export const ptBR = {
     methodNote:
       'A energia de cada recarga é atribuída aos km rodados desde a anterior. Os números ficam mais precisos conforme você registra mais recargas.',
   },
+  dataExport: {
+    title: 'Exportar dados',
+    intro: 'Baixe suas recargas e gastos em CSV para abrir no Excel ou no Google Planilhas.',
+    recharges: 'Exportar recargas (CSV)',
+    expenses: 'Exportar gastos (CSV)',
+    nothingToExport: 'Nada para exportar ainda.',
+    failed: 'Não foi possível exportar. Tente novamente.',
+    rechargesFileName: 'recargas',
+    expensesFileName: 'gastos',
+    rechargeHeaders: {
+      date: 'Data',
+      location: 'Local',
+      energy: 'Energia (kWh)',
+      cost: 'Valor (R$)',
+      pricePerKwh: 'Preço por kWh (R$)',
+      odometer: 'Odômetro (km)',
+      startPercent: 'Bateria antes (%)',
+      endPercent: 'Bateria depois (%)',
+    },
+    expenseHeaders: {
+      date: 'Data',
+      category: 'Categoria',
+      amount: 'Valor (R$)',
+      description: 'Descrição',
+    },
+  },
   combustionSettings: {
     title: 'Comparação com combustão',
     intro: 'Usada no Painel para mostrar quanto você economiza.',

@@ -44,3 +44,7 @@ example
 
 # tests
 coverage/
+
+# Playwright
+test-results/
+playwright-report/
